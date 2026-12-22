@@ -14,7 +14,7 @@ jobs:
         uses: actions/checkout@v4
 
       - name: Set up Java
-        uses: actions/setup-java@v5
+        uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
@@ -29,16 +29,15 @@ jobs:
         run: flutter pub get
 
       - name: Restore Android scaffold if missing
-        run: flutter create --platforms=android --org com.srmacha --project-name star_7 .
+        run: flutter create --platforms=android --org com.example .
 
       - name: Build release APK
         env:
           GRADLE_OPTS: "-Xmx4g -Dorg.gradle.daemon=false"
-        run: flutter build apk --release --stacktrace
+        run: flutter build apk --release --verbose
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
         with:
           name: star-7-apk
           path: build/app/outputs/flutter-apk/app-release.apk
- 
