@@ -41,3 +41,4 @@ jobs:
         with:
           name: star-7-apk
           path: build/app/outputs/flutter-apk/app-release.apk
+ 
